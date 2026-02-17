@@ -1,18 +1,62 @@
 # word2pdf
 
-Bulk converts multiple Word files (`.doc` and `.docx`) to PDFs by using the [docx2pdf](https://pypi.org/project/docx2pdf/) library. The time taken for the conversion depends on the number of Word files you have.
+Bulk convert Word files (`.doc` and `.docx`) to PDFs using [docx2pdf](https://pypi.org/project/docx2pdf/).
 
-## How to use
+## Improvements in this version
 
-- Clone the repo by running `git clone https://github.com/deepakness/word2pdf.git` command
-- Delete exising Word and PDF files from `word` and `pdfs` folders respectively
-- Copy-paste all your `.doc` or `.docx` in the `word` folder, and
-- Run the following command:
+- Command-line interface for custom input/output folders.
+- Optional recursive scan of subdirectories.
+- Safe default behavior that skips already converted PDFs.
+- `--overwrite` flag to replace existing PDFs when needed.
+- `--dry-run` mode to preview conversion without writing output.
+- Conversion summary at the end.
 
-```python
+## Install
+
+```bash
+python -m pip install docx2pdf
+```
+
+## Usage
+
+### Basic usage (same defaults as before)
+
+```bash
 python word2pdf.py
 ```
 
-And within minutes, all your Word files will be converted to PDFs. You can access the generated PDFs under `pdfs` folder.
+Defaults:
 
-Enjoy!
+- Input directory: `word`
+- Output directory: `pdfs`
+
+### Custom folders
+
+```bash
+python word2pdf.py --input /path/to/word/files --output /path/to/pdfs
+```
+
+### Recursive conversion
+
+```bash
+python word2pdf.py --recursive
+```
+
+### Overwrite existing PDFs
+
+```bash
+python word2pdf.py --overwrite
+```
+
+### Preview only (no files written)
+
+```bash
+python word2pdf.py --dry-run
+```
+
+`--dry-run` works even if `docx2pdf` is not installed, since no conversion is executed.
+
+## Notes
+
+- `docx2pdf` relies on Microsoft Word on Windows/macOS and is not fully functional on Linux in many environments.
+- Relative folder structure is preserved in output when `--recursive` is used.
